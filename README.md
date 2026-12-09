@@ -10,6 +10,7 @@ macOS config files for zsh, nvim, vim, git, Ghostty and Karabiner, plus the Home
 - **vim** — Gruvbox, vim-airline, and other plugins via Pathogen; lightweight fallback
 - **git** — shared config pulled in via `include.path`
 - **Ghostty** — terminal config and cursor shaders
+- **agterm** — the same terminal settings for agterm, plus its keymap
 - **Karabiner-Elements** — Caps Lock → Hyper (⌘⌃⌥⇧), Hyper+a/s/d → Russian / English / Serbian Cyrillic↔Latin, right cmd → backspace
 - **Claude Code status line** — ccstatusline config (the tool itself comes from npm)
 - **CLI helpers** — `ascii-cols`, `ask-codex` in `~/.local/bin`
