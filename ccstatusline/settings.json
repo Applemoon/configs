@@ -91,63 +91,6 @@
           "ttlSeconds": "3600"
         }
       }
-    ],
-    [
-      {
-        "id": "e1e505f2-b6a2-481c-b9bf-61dac221ea98",
-        "type": "session-usage",
-        "backgroundColor": "bgBrightCyan",
-        "merge": true,
-        "metadata": {
-          "display": "slider-only",
-          "invert": "true",
-          "label": "Session: "
-        }
-      },
-      {
-        "id": "4f7bd3a8-bd9e-4dfd-8827-44775eebdf8c",
-        "type": "custom-text",
-        "backgroundColor": "bgBrightWhite",
-        "customText": "⌛: ",
-        "merge": "no-padding"
-      },
-      {
-        "id": "8690885d-1945-42e4-9cc5-53b68ae5a21b",
-        "type": "reset-timer",
-        "backgroundColor": "bgBrightGreen",
-        "rawValue": true,
-        "metadata": {
-          "display": "slider-only",
-          "invert": "true"
-        }
-      },
-      {
-        "id": "7622034f-460e-4044-8a62-58e80fdbc165",
-        "type": "weekly-usage",
-        "backgroundColor": "bgWhite",
-        "merge": true,
-        "metadata": {
-          "display": "slider-only",
-          "invert": "true",
-          "label": "Week: "
-        }
-      },
-      {
-        "id": "12ce3497-2d00-4342-90d1-1b58ceeaa073",
-        "type": "custom-text",
-        "backgroundColor": "bgYellow",
-        "customText": "⌛: ",
-        "merge": "no-padding"
-      },
-      {
-        "id": "79dd3b60-78ed-4c8b-98b0-a90480c3417a",
-        "type": "weekly-reset-timer",
-        "backgroundColor": "bgBrightMagenta",
-        "rawValue": true,
-        "metadata": {
-          "display": "slider-only"
-        }
-      }
     ]
   ],
   "flexMode": "full-until-compact",
