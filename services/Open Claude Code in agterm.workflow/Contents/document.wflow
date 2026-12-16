@@ -59,29 +59,19 @@
 				<key>ActionParameters</key>
 				<dict>
 					<key>COMMAND_STRING</key>
-					<string>for f in "$@"; do
-osascript - "$f" &lt;&lt;'EOF'
-on run argv
-	set wasRunning to application "Ghostty" is running
-	tell application "Ghostty"
-		activate
-		if not wasRunning then
-			repeat 20 times
-				if (count windows) &gt; 0 then exit repeat
-				delay 0.1
-			end repeat
-		end if
-		set cfg to new surface configuration
-		set initial working directory of cfg to item 1 of argv
-		set initial input of cfg to "claude" &amp; linefeed
-		if (count windows) = 0 then
-			new window with configuration cfg
-		else
-			new tab in front window with configuration cfg
-		end if
-	end tell
-end run
-EOF
+					<string>ctl=/opt/homebrew/bin/agtermctl
+dirs=()
+for f in "$@"; do
+	[[ -d $f ]] || f=${f:h}
+	dirs+=("$f")
+done
+open -a agterm
+for i in {1..50}; do
+	$ctl tree &gt;/dev/null 2&gt;&amp;1 &amp;&amp; break
+	sleep 0.1
+done
+for f in ${(u)dirs}; do
+	id=$($ctl session new --cwd "$f") &amp;&amp; $ctl session type --target "$id" --select $'claude\n'
 done</string>
 					<key>CheckedForUserDefaultShell</key>
 					<true/>
@@ -223,7 +213,7 @@ done</string>
 			<string>/System/Library/CoreServices/Finder.app</string>
 		</array>
 		<key>inputTypeIdentifier</key>
-		<string>com.apple.Automator.fileSystemObject.folder</string>
+		<string>com.apple.Automator.fileSystemObject</string>
 		<key>outputTypeIdentifier</key>
 		<string>com.apple.Automator.nothing</string>
 		<key>presentationMode</key>
@@ -235,7 +225,7 @@ done</string>
 		<key>serviceApplicationPath</key>
 		<string>/System/Library/CoreServices/Finder.app</string>
 		<key>serviceInputTypeIdentifier</key>
-		<string>com.apple.Automator.fileSystemObject.folder</string>
+		<string>com.apple.Automator.fileSystemObject</string>
 		<key>serviceOutputTypeIdentifier</key>
 		<string>com.apple.Automator.nothing</string>
 		<key>serviceProcessesInput</key>

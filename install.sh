@@ -114,7 +114,8 @@ link "agterm/keymap.conf"  "$HOME/.config/agterm/keymap.conf"
 link "ccstatusline/settings.json" "$HOME/.config/ccstatusline/settings.json"
 link "bin/ascii-cols"  "$HOME/.local/bin/ascii-cols"
 link "bin/ask-codex"   "$HOME/.local/bin/ask-codex"
-link "services/Open Claude Code in Ghostty.workflow" "$HOME/Library/Services/Open Claude Code in Ghostty.workflow"
+link "services/Open Claude Code in agterm.workflow" "$HOME/Library/Services/Open Claude Code in agterm.workflow"
+link "services/New agterm Session Here.workflow" "$HOME/Library/Services/New agterm Session Here.workflow"
 
 # ─── LaunchAgents ─────────────────────────────────────────────────────────────
 # Copied, not linked: launchd reads the plist when the job is loaded, so a changed
