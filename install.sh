@@ -152,7 +152,7 @@ fi
 
 # ─── .gitconfig (via include, keeps user's name/email intact) ───────────────────
 GITCONFIG_PATH="$REPO_DIR/.gitconfig"
-if git config --global --get-all include.path 2>/dev/null | grep -qxF "$GITCONFIG_PATH"; then
+if grep -qxF "$GITCONFIG_PATH" < <(git config --global --get-all include.path 2>/dev/null); then
   warn ".gitconfig include already present — skipping"
 else
   info "Adding include.path to ~/.gitconfig..."
